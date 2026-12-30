@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To do</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+
+    <!-- SCREEN 1: shown when nobody is logged in -->
+    <section id="auth-screen" hidden>
+      <h1>To do</h1>
+      <p class="intro">Log in to see your list, or sign up to start one.</p>
+
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+        <p class="hint">At least 8 characters</p>
+
+        <div class="buttons">
+          <button type="submit" value="login">Log in</button>
+          <button type="submit" value="signup" class="secondary">Sign up</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 2: shown when someone is logged in -->
+    <section id="todo-screen" hidden>
+      <header>
+        <h1>To do</h1>
+        <button id="logout" class="link">Log out</button>
+      </header>
+      <p id="count" class="intro"></p>
+
+      <form id="add-form">
+        <label for="new-todo" class="visually-hidden">New to-do</label>
+        <input id="new-todo" placeholder="What needs doing?" maxlength="200" autocomplete="off" required>
+        <button type="submit">Add</button>
+      </form>
+
+      <ul id="list"></ul>
+    </section>
+
+    <!-- Errors and notices appear here -->
+    <p id="message" role="status"></p>
+
+  </main>
+
+  <!-- Supabase's library loads first, then our own code uses it -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
