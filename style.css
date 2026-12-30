@@ -63,7 +63,13 @@ button:disabled { opacity: 0.55; cursor: default; }
 :focus-visible { outline: 3px solid #8ea6ff; outline-offset: 2px; }
 
 .buttons { display: flex; gap: 10px; margin-top: 24px; }
-#add-form { display: flex; gap: 10px; }
+#add-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.due-field { flex: 1; min-width: 0; }
+.due-field label { margin-top: 6px; }
+
+/* Keeps the date box the same size as the others on iPhones */
+input[type="date"] { min-width: 0; min-height: 50px; -webkit-appearance: none; appearance: none; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 
 /* The list */
 #list { margin: 20px 0 0; padding: 0; list-style: none; }
@@ -85,8 +91,10 @@ button:disabled { opacity: 0.55; cursor: default; }
   cursor: pointer;
 }
 #list input { flex: none; width: 20px; height: 20px; accent-color: var(--accent); }
-#list span { min-width: 0; overflow-wrap: anywhere; }
-#list .done span { color: var(--muted); text-decoration: line-through; }
+#list .details { min-width: 0; overflow-wrap: anywhere; }
+#list .done .task { color: var(--muted); text-decoration: line-through; }
+#list .due { display: block; font-size: 14px; color: var(--muted); }
+#list .due.overdue { color: var(--error); font-weight: 600; }
 #list button { color: var(--muted); font-size: 15px; font-weight: 400; }
 #list button:hover { color: var(--error); }
 
